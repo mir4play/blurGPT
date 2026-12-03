@@ -6,7 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
-**Main HEAD:** `2c33e32` (2026-12-01; previous Unreleased SHA refresh).
+**Main HEAD:** `645954f` (2026-12-03; previous Unreleased SHA refresh + handoff note).
 
 - Tests: additional non-GPU edge cases for the PyTorch capability probe (zero device count, dual CUDA+HIP version strings, XPU probe errors). Related to #61.
 - GUI settings: clarified Device and Video encoder tooltips (CPU is explicit and independent of the encoder; OpenCV/mp4v is required on pure CPU systems). Related to #61.
