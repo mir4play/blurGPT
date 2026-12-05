@@ -116,6 +116,19 @@ def test_inspect_backend_capabilities_zero_device_count_not_available():
     assert capabilities.cuda_probe_error is None
 
 
+def test_inspect_backend_capabilities_negative_device_count_clamped_not_available():
+    """Negative device_count is clamped to 0 and must not report the backend as available."""
+    capabilities = backends.inspect_backend_capabilities(
+        _torch_module(cuda_available=True, cuda_count=-3, cuda_version="12.8")
+    )
+
+    assert capabilities.cuda_available is False
+    assert capabilities.rocm_available is False
+    assert capabilities.cuda_api_available is False
+    assert capabilities.cuda_api_device_count == 0
+    assert capabilities.cuda_probe_error is None
+
+
 def test_inspect_backend_capabilities_prefers_rocm_when_both_versions_present():
     """When both CUDA and HIP version strings are present, treat the CUDA API as ROCm."""
     capabilities = backends.inspect_backend_capabilities(
