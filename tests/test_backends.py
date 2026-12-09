@@ -169,3 +169,24 @@ def test_inspect_backend_capabilities_preserves_xpu_probe_errors():
     assert capabilities.xpu_device_count == 0
     assert capabilities.xpu_probe_error == "RuntimeError: xpu driver mismatch"
     assert capabilities.cuda_api_available is False
+
+
+def test_inspect_backend_capabilities_noncallable_device_methods_not_available():
+    """Non-callable is_available or device_count must treat the API as unavailable."""
+    noncallable_api = SimpleNamespace(
+        is_available="not a callable",
+        device_count=42,
+    )
+    torch_module = SimpleNamespace(
+        __version__="2.8.0",
+        version=SimpleNamespace(cuda="12.8", hip=None),
+        cuda=noncallable_api,
+        xpu=_device_api(False, 0),
+    )
+
+    capabilities = backends.inspect_backend_capabilities(torch_module)
+
+    assert capabilities.cuda_available is False
+    assert capabilities.cuda_api_available is False
+    assert capabilities.cuda_api_device_count == 0
+    assert capabilities.cuda_probe_error is None
