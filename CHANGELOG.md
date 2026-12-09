@@ -6,9 +6,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
-**Main HEAD:** `645954f` (2026-12-03; previous Unreleased SHA refresh).
+**Main HEAD:** `c0e58607` (2026-12-05; after #119 negative device count probe test).
 
-- Tests: additional non-GPU edge cases for the PyTorch capability probe (zero device count, negative device count clamped to 0, dual CUDA+HIP version strings, XPU probe errors). Related to #61.
+- Tests: additional non-GPU edge cases for the PyTorch capability probe (zero device count, negative device count clamped to 0, dual CUDA+HIP version strings, XPU probe errors, non-callable device API methods). Related to #61.
 - GUI settings: clarified Device and Video encoder tooltips (CPU is explicit and independent of the encoder; OpenCV/mp4v is required on pure CPU systems). Related to #61.
 - CPU preflight now reports a missing or unloadable PyTorch runtime before processing, without probing accelerator devices.
 - GUI settings: added detection model selector (lists *.pt files from models/).
