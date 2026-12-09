@@ -169,3 +169,64 @@ def test_inspect_backend_capabilities_preserves_xpu_probe_errors():
     assert capabilities.xpu_device_count == 0
     assert capabilities.xpu_probe_error == "RuntimeError: xpu driver mismatch"
     assert capabilities.cuda_api_available is False
+
+
+def test_inspect_backend_capabilities_device_count_exception_after_available():
+    """If device_count raises after is_available returns True, report probe error and not available."""
+    def fail_count():
+        raise RuntimeError("count failed")
+
+    failing_api = SimpleNamespace(
+        is_available=lambda: True,
+        device_count=fail_count,
+    )
+    torch_module = SimpleNamespace(
+        __version__="2.8.0",
+        version=SimpleNamespace(cuda="12.8", hip=None),
+        cuda=failing_api,
+    )
+
+    capabilities = backends.inspect_backend_capabilities(torch_module)
+
+    assert capabilities.cuda_available is False
+    assert capabilities.cuda_api_available is False
+    assert capabilities.cuda_api_device_count == 0
+    assert capabilities.cuda_probe_error == "RuntimeError: count failed"
+
+
+def test_inspect_backend_capabilities_non_callable_device_api_not_available():
+    """Non-callable is_available or device_count must not report the backend as available."""
+    bad_api = SimpleNamespace(
+        is_available="not a function",
+        device_count=lambda: 1,
+    )
+    torch_module = SimpleNamespace(
+        __version__="2.8.0",
+        version=SimpleNamespace(cuda="12.8", hip=None),
+        cuda=bad_api,
+    )
+
+    capabilities = backends.inspect_backend_capabilities(torch_module)
+
+    assert capabilities.cuda_available is False
+    assert capabilities.cuda_api_available is False
+    assert capabilities.cuda_api_device_count == 0
+    assert capabilities.cuda_probe_error is None
+
+
+def test_inspect_backend_capabilities_whitespace_versions_normalized_to_none():
+    """Whitespace or empty version strings are normalized to None."""
+    capabilities = backends.inspect_backend_capabilities(
+        _torch_module(
+            cuda_available=True,
+            cuda_count=1,
+            cuda_version="   ",
+            hip_version="",
+        )
+    )
+
+    assert capabilities.cuda_runtime_version is None
+    assert capabilities.rocm_runtime_version is None
+    assert capabilities.cuda_available is True
+    assert capabilities.rocm_available is False
+    assert capabilities.cuda_api_available is True
