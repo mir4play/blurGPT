@@ -1,6 +1,6 @@
 # Hardware backend inventory
 
-**Source audit date:** 2026-12-05  
+**Source audit date:** 2026-12-10  
 **Scope:** source-level inspection of the current implementation plus a narrow CPU + OpenCV source-runtime smoke on a hosted Windows GitHub Actions runner. No AMD/Intel GPU runtime tests or frozen-build CPU tests were performed.
 
 This document records what the current code actually selects and validates. It is not a promise that every listed device or backend is supported.
