@@ -6,7 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
-**Main HEAD:** `fbb7ae0` (2026-12-09; capability probe exception and version normalization tests + previous SHA refresh).
+**Main HEAD:** `7a405122` (2026-12-11; Unreleased SHA refresh to fbb7ae0 + previous capability probe tests).
 
 - Tests: additional non-GPU edge cases for the PyTorch capability probe (zero device count, negative device count clamped to 0, dual CUDA+HIP version strings, XPU probe errors, device_count exception after is_available, non-callable device API, whitespace version strings normalized to None). Related to #61.
 - GUI settings: clarified Device and Video encoder tooltips (CPU is explicit and independent of the encoder; OpenCV/mp4v is required on pure CPU systems). Related to #61.
