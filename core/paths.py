@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -20,18 +21,51 @@ def application_root() -> Path:
     return Path(__file__).resolve().parent.parent
 
 
-ROOT_DIR = application_root()
+def user_data_root() -> Path:
+    """Return the preferred per-user writable data directory.
 
-INPUT_DIR = ROOT_DIR / "input"
-PROCESSING_DIR = ROOT_DIR / "processing"
-TEMP_DIR = ROOT_DIR / "temp"
-OUTPUT_DIR = ROOT_DIR / "output"
-ARCHIVE_DIR = ROOT_DIR / "input_archive"
-ERROR_DIR = ROOT_DIR / "input_error"
-REMOVED_DIR = ROOT_DIR / "input_removed"
-LOGS_DIR = ROOT_DIR / "logs"
-CONFIG_DIR = ROOT_DIR / "config"
+    On Windows this is ``%APPDATA%\\BlurGPT``. On other platforms it is
+    ``~/.local/share/BlurGPT``. Intended for settings, logs, and runtime
+    folders when the application root is not writable (for example a
+    conventional install under Program Files).
+    """
+    if sys.platform == "win32":
+        base = os.environ.get("APPDATA") or str(Path.home() / "AppData" / "Roaming")
+        return Path(base) / "BlurGPT"
+    return Path.home() / ".local" / "share" / "BlurGPT"
+
+
+def data_root() -> Path:
+    """Return the root for writable runtime data.
+
+    By default (portable and development builds) this is ``application_root()``
+    so existing frozen smoke-test layouts continue to work unchanged.
+
+    Set the environment variable ``BLURGPT_USER_DATA=1`` (or ``true`` / ``yes``)
+    to force per-user data directories. Future installer builds will set this
+    automatically when the executable directory is not writable.
+    """
+    flag = os.environ.get("BLURGPT_USER_DATA", "").strip().lower()
+    if flag in ("1", "true", "yes", "on"):
+        return user_data_root()
+    return application_root()
+
+
+ROOT_DIR = application_root()
+DATA_ROOT = data_root()
+
+INPUT_DIR = DATA_ROOT / "input"
+PROCESSING_DIR = DATA_ROOT / "processing"
+TEMP_DIR = DATA_ROOT / "temp"
+OUTPUT_DIR = DATA_ROOT / "output"
+ARCHIVE_DIR = DATA_ROOT / "input_archive"
+ERROR_DIR = DATA_ROOT / "input_error"
+REMOVED_DIR = DATA_ROOT / "input_removed"
+LOGS_DIR = DATA_ROOT / "logs"
+CONFIG_DIR = DATA_ROOT / "config"
 SETTINGS_PATH = CONFIG_DIR / "settings.json"
+
+# Bundled assets stay next to the application (not under user data).
 MODEL_DIR = ROOT_DIR / "models"
 DEFAULT_MODEL_PATH = MODEL_DIR / "blurGPT.pt"
 FFMPEG_DIR = ROOT_DIR / "ffmpeg"

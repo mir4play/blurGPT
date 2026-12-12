@@ -7,10 +7,12 @@ Notes for a future packaged/portable Windows GUI build of BlurGPT (so end users 
 `core/paths.py` already distinguishes development vs frozen execution:
 
 - `application_root()` uses `Path(sys.executable).parent` when `sys.frozen` is true (PyInstaller-style).
-- All runtime directories (`input/`, `output/`, `processing/`, `temp/`, `input_archive/`, `input_error/`, `input_removed/`, `logs/`, `config/`, `models/`, `ffmpeg/`) are resolved relative to that root.
+- All runtime directories (`input/`, `output/`, `processing/`, `temp/`, `input_archive/`, `input_error/`, `input_removed/`, `logs/`, `config/`) are resolved relative to `data_root()`.
+- `data_root()` defaults to `application_root()` so the validated portable layout is preserved.
+- Set `BLURGPT_USER_DATA=1` to redirect writable directories to a per-user location (`%APPDATA%\BlurGPT` on Windows, `~/.local/share/BlurGPT` elsewhere). Bundled assets (`models/`, `ffmpeg/`) stay next to the executable.
 - `resolve_ffmpeg()` prefers a bundled `ffmpeg/ffmpeg.exe` next to the executable, then falls back to PATH.
 
-This keeps a portable layout predictable and avoids depending on the current working directory.
+This keeps a portable layout predictable and avoids depending on the current working directory. The opt-in user-data mode is the first step toward a conventional installer that places binaries under Program Files while keeping user videos, settings, and logs writable and preserved across upgrades/uninstalls.
 
 ## How to produce a local frozen build
 
@@ -27,7 +29,7 @@ This produces `dist/BlurGPT/` (onedir by default). Copy or place the following n
 - `models/blurGPT.pt` (required; not embedded by default because it is large)
 - Optionally `ffmpeg/ffmpeg.exe` (preferred over PATH; CUDA/NVENC build recommended)
 
-The app will create `config/`, `input/`, `output/`, etc. at runtime next to the executable. See the suggested layout below.
+The app will create `config/`, `input/`, `output/`, etc. at runtime next to the executable (or under the per-user data root if `BLURGPT_USER_DATA=1`). See the suggested layout below.
 
 Switch the spec to onefile by adjusting the `EXE`/`COLLECT` sections if a single-file binary is preferred (startup may be slower).
 
@@ -52,6 +54,17 @@ BlurGPT/
 ```
 
 Place the YOLO model and (optionally) a CUDA-enabled FFmpeg with NVENC next to the exe. The app will create the other directories as needed.
+
+## Data-directory policy (installer preparation)
+
+For a conventional Windows installer under `C:\Program Files`:
+
+- Application binaries and bundled dependencies stay in the install directory (read-only for standard users).
+- Writable data (settings, logs, input/output/processing/temp/archive/error/removed) live under the per-user data root.
+- Uninstall must not delete user videos, outputs, or settings; the installer will document this and leave the user-data folder intact.
+- The current portable/frozen workflow remains the default and is still useful for maintainers and testing.
+
+Related: #121 (Windows distribution / Inno Setup).
 
 ## Checklist before a testable frozen build
 
@@ -82,4 +95,4 @@ The GitHub Actions workflow also runs the settings/preflight, benchmark, and FFm
 
 No frozen binary is produced by CI yet. When a pre-built portable package is available it will be announced on #14 / #23. Do not bump version or tag until a real release milestone is validated on `main` (see #29).
 
-Related: #14 (GUI backlog), #23 (handoff), #29 (release gates), #59 (frozen console confirmation).
+Related: #14 (GUI backlog), #23 (handoff), #29 (release gates), #59 (frozen console confirmation), #121 (Windows installer).

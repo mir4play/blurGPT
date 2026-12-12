@@ -6,8 +6,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
-**Main HEAD:** `7a405122` (2026-12-11; Unreleased SHA refresh to fbb7ae0 + previous capability probe tests).
+**Main HEAD:** `e5571cf` (2026-12-12; Unreleased SHA refresh).
 
+- Paths: added `user_data_root()` and opt-in `data_root()` (via `BLURGPT_USER_DATA=1`) so writable runtime directories can be redirected to a per-user location while preserving the current portable layout by default. Bundled assets remain next to the executable. Related to #121.
 - Tests: additional non-GPU edge cases for the PyTorch capability probe (zero device count, negative device count clamped to 0, dual CUDA+HIP version strings, XPU probe errors, device_count exception after is_available, non-callable device API, whitespace version strings normalized to None). Related to #61.
 - GUI settings: clarified Device and Video encoder tooltips (CPU is explicit and independent of the encoder; OpenCV/mp4v is required on pure CPU systems). Related to #61.
 - CPU preflight now reports a missing or unloadable PyTorch runtime before processing, without probing accelerator devices.
