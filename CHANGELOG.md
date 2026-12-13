@@ -6,8 +6,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
-**Main HEAD:** `e5571cfe` (2026-12-13; Unreleased SHA refresh).
+**Main HEAD:** `1d1cabd` (2026-12-13; data-directory policy prep for #121).
 
+- Docs/paths: introduced `data_root()` (currently aliases `application_root()`) and documented the planned separation of application binaries/models from writable per-user data directories for a future conventional Windows installer. No runtime behavior change. Related to #121.
 - Tests: additional non-GPU edge cases for the PyTorch capability probe (zero device count, negative device count clamped to 0, dual CUDA+HIP version strings, XPU probe errors, device_count exception after is_available, non-callable device API, whitespace version strings normalized to None). Related to #61.
 - GUI settings: clarified Device and Video encoder tooltips (CPU is explicit and independent of the encoder; OpenCV/mp4v is required on pure CPU systems). Related to #61.
 - CPU preflight now reports a missing or unloadable PyTorch runtime before processing, without probing accelerator devices.

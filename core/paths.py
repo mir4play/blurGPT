@@ -20,18 +20,37 @@ def application_root() -> Path:
     return Path(__file__).resolve().parent.parent
 
 
-ROOT_DIR = application_root()
+def data_root() -> Path:
+    """Return the root for writable runtime data (settings, logs, jobs, etc.).
 
-INPUT_DIR = ROOT_DIR / "input"
-PROCESSING_DIR = ROOT_DIR / "processing"
-TEMP_DIR = ROOT_DIR / "temp"
-OUTPUT_DIR = ROOT_DIR / "output"
-ARCHIVE_DIR = ROOT_DIR / "input_archive"
-ERROR_DIR = ROOT_DIR / "input_error"
-REMOVED_DIR = ROOT_DIR / "input_removed"
-LOGS_DIR = ROOT_DIR / "logs"
-CONFIG_DIR = ROOT_DIR / "config"
+    Currently aliases application_root() so portable/frozen builds continue to
+    keep all directories next to the executable. For a future conventional
+    installer (under Program Files), this will switch to a per-user location
+    such as %APPDATA%\\BlurGPT so non-admin users can write settings, logs,
+    and temporary job folders without elevating.
+
+    Models and the bundled FFmpeg remain under application_root() because they
+    are read-only application resources.
+    """
+    return application_root()
+
+
+ROOT_DIR = application_root()
+DATA_ROOT = data_root()
+
+# Writable runtime directories (portable today; per-user when installed)
+INPUT_DIR = DATA_ROOT / "input"
+PROCESSING_DIR = DATA_ROOT / "processing"
+TEMP_DIR = DATA_ROOT / "temp"
+OUTPUT_DIR = DATA_ROOT / "output"
+ARCHIVE_DIR = DATA_ROOT / "input_archive"
+ERROR_DIR = DATA_ROOT / "input_error"
+REMOVED_DIR = DATA_ROOT / "input_removed"
+LOGS_DIR = DATA_ROOT / "logs"
+CONFIG_DIR = DATA_ROOT / "config"
 SETTINGS_PATH = CONFIG_DIR / "settings.json"
+
+# Read-only application resources (stay with the executable / repo)
 MODEL_DIR = ROOT_DIR / "models"
 DEFAULT_MODEL_PATH = MODEL_DIR / "blurGPT.pt"
 FFMPEG_DIR = ROOT_DIR / "ffmpeg"

@@ -7,10 +7,24 @@ Notes for a future packaged/portable Windows GUI build of BlurGPT (so end users 
 `core/paths.py` already distinguishes development vs frozen execution:
 
 - `application_root()` uses `Path(sys.executable).parent` when `sys.frozen` is true (PyInstaller-style).
-- All runtime directories (`input/`, `output/`, `processing/`, `temp/`, `input_archive/`, `input_error/`, `input_removed/`, `logs/`, `config/`, `models/`, `ffmpeg/`) are resolved relative to that root.
+- `data_root()` currently aliases `application_root()` (no behavior change).
+- Writable runtime directories (`input/`, `output/`, `processing/`, `temp/`, `input_archive/`, `input_error/`, `input_removed/`, `logs/`, `config/`) are resolved relative to `data_root()`.
+- Read-only application resources (`models/`, `ffmpeg/`) stay relative to `application_root()`.
 - `resolve_ffmpeg()` prefers a bundled `ffmpeg/ffmpeg.exe` next to the executable, then falls back to PATH.
 
 This keeps a portable layout predictable and avoids depending on the current working directory.
+
+## Proposed data-directory policy for a conventional installer
+
+A normal installation under `C:\Program Files` is not writable by a standard user. Before shipping an Inno Setup installer (`BlurGPT-Setup.exe`), separate:
+
+- **Application binaries and bundled resources** (executable, Python runtime, PyTorch, PySide6, OpenCV, default `models/blurGPT.pt`, optional bundled FFmpeg) — install under Program Files (or a chosen install dir). These are read-only for the user.
+- **Writable per-user data** — settings (`config/settings.json`), logs, temporary job folders (`input/`, `processing/`, `temp/`, `output/`, `input_archive/`, `input_error/`, `input_removed/`). Preferred location: `%APPDATA%\BlurGPT` (or equivalent) so upgrades and uninstall do not touch user videos or settings.
+- **User video inputs and outputs** — users should be able to choose locations; the default queue folders live under the data root.
+
+Installation, upgrades, and uninstallation must not silently delete user videos, outputs, settings, or logs. The exact policy (keep user data on uninstall vs. offer to remove) should be decided before finalizing the Inno Setup script.
+
+`data_root()` is the hook for this separation. It currently returns `application_root()` to preserve the existing portable/frozen behavior. A future change can switch it (for example via an environment variable, a settings flag, or detection of an installed layout) without touching the rest of the code.
 
 ## How to produce a local frozen build
 
@@ -82,4 +96,4 @@ The GitHub Actions workflow also runs the settings/preflight, benchmark, and FFm
 
 No frozen binary is produced by CI yet. When a pre-built portable package is available it will be announced on #14 / #23. Do not bump version or tag until a real release milestone is validated on `main` (see #29).
 
-Related: #14 (GUI backlog), #23 (handoff), #29 (release gates), #59 (frozen console confirmation).
+Related: #14 (GUI backlog), #23 (handoff), #29 (release gates), #59 (frozen console confirmation), #121 (Windows installer).
