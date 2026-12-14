@@ -7,10 +7,22 @@ Notes for a future packaged/portable Windows GUI build of BlurGPT (so end users 
 `core/paths.py` already distinguishes development vs frozen execution:
 
 - `application_root()` uses `Path(sys.executable).parent` when `sys.frozen` is true (PyInstaller-style).
-- All runtime directories (`input/`, `output/`, `processing/`, `temp/`, `input_archive/`, `input_error/`, `input_removed/`, `logs/`, `config/`, `models/`, `ffmpeg/`) are resolved relative to that root.
+- Writable runtime directories (`input/`, `output/`, `processing/`, `temp/`, `input_archive/`, `input_error/`, `input_removed/`, `logs/`, `config/`) are resolved relative to `data_root()`.
+- Bundled assets (`models/`, `ffmpeg/`) stay next to `application_root()`.
 - `resolve_ffmpeg()` prefers a bundled `ffmpeg/ffmpeg.exe` next to the executable, then falls back to PATH.
 
 This keeps a portable layout predictable and avoids depending on the current working directory.
+
+### Data-directory policy (installer readiness)
+
+By default `data_root()` equals `application_root()` (portable / development layout preserved).
+
+Set `BLURGPT_USER_DATA=1` (or `true`/`yes`/`on`) to redirect writable directories to a per-user location:
+
+- Windows: `%APPDATA%\BlurGPT`
+- Other platforms: `~/.local/share/BlurGPT`
+
+Future conventional installer builds (Program Files) will set this automatically when the executable directory is not writable. Upgrades and uninstalls must never delete user videos, outputs, settings, or logs under the user-data root.
 
 ## How to produce a local frozen build
 
@@ -27,7 +39,7 @@ This produces `dist/BlurGPT/` (onedir by default). Copy or place the following n
 - `models/blurGPT.pt` (required; not embedded by default because it is large)
 - Optionally `ffmpeg/ffmpeg.exe` (preferred over PATH; CUDA/NVENC build recommended)
 
-The app will create `config/`, `input/`, `output/`, etc. at runtime next to the executable. See the suggested layout below.
+The app will create `config/`, `input/`, `output/`, etc. at runtime next to the executable (or under the user-data root if `BLURGPT_USER_DATA=1`). See the suggested layout below.
 
 Switch the spec to onefile by adjusting the `EXE`/`COLLECT` sections if a single-file binary is preferred (startup may be slower).
 
@@ -82,4 +94,4 @@ The GitHub Actions workflow also runs the settings/preflight, benchmark, and FFm
 
 No frozen binary is produced by CI yet. When a pre-built portable package is available it will be announced on #14 / #23. Do not bump version or tag until a real release milestone is validated on `main` (see #29).
 
-Related: #14 (GUI backlog), #23 (handoff), #29 (release gates), #59 (frozen console confirmation).
+Related: #14 (GUI backlog), #23 (handoff), #29 (release gates), #59 (frozen console confirmation), #121 (Windows installer).
