@@ -76,6 +76,18 @@ Place the YOLO model and (optionally) a CUDA-enabled FFmpeg with NVENC next to t
 - [x] Confirm settings persist in `config/settings.json` next to the exe.
 - [ ] Document any antivirus/false-positive notes for the frozen binary.
 
+## Next steps for a conventional Windows installer (#121)
+
+The opt-in per-user data root is implemented. Remaining work for a user-friendly installer:
+
+1. Update `blurGPT.spec` to bundle the default model (`models/blurGPT.pt`) and a suitable FFmpeg binary (so the onedir is self-contained for the supported Windows/NVIDIA build).
+2. Add an Inno Setup script that produces `BlurGPT-Setup.exe`, sets `BLURGPT_USER_DATA=1` (or detects non-writable install dir), creates Start Menu shortcuts, and handles upgrade/uninstall without deleting user data.
+3. Include third-party license notices for redistributed components (PyTorch, PySide6, OpenCV, FFmpeg, etc.).
+4. Validate install / first-launch / processing / upgrade / uninstall on a clean Windows machine (no Python, no dev tools).
+5. Attach the installer to a versioned GitHub Release after release gates in #29 are met.
+
+Keep the existing portable workflow available for maintainers. Coordinate any backend-specific packages with #61.
+
 ## Status
 
 **Windows frozen-build smoke-test passed (2026-11-05).**
