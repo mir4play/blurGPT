@@ -34,9 +34,13 @@ On a Windows machine with the project dependencies installed (PySide6, torch+CUD
 pyinstaller blurGPT.spec
 ```
 
-This produces `dist/BlurGPT/` (onedir by default). Copy or place the following next to `BlurGPT.exe` before running:
+This produces `dist/BlurGPT/` (onedir by default).
 
-- `models/blurGPT.pt` (required; not embedded by default because it is large)
+**Conditional bundling (2026-12-17):** if `models/blurGPT.pt` or `ffmpeg/ffmpeg.exe` (or `ffmpeg`) exist next to the spec at build time, they are automatically included in the onedir. Builds without those files remain unchanged (safe for CI / source-only). After a successful build that included them, the assets appear under `dist/BlurGPT/models/` and `dist/BlurGPT/ffmpeg/` and no manual copy is required for those items.
+
+If the files were not present at build time, place them next to `BlurGPT.exe` before running:
+
+- `models/blurGPT.pt` (required at runtime)
 - Optionally `ffmpeg/ffmpeg.exe` (preferred over PATH; CUDA/NVENC build recommended)
 
 The app will create `config/`, `input/`, `output/`, etc. at runtime next to the executable (or under the user-data root if `BLURGPT_USER_DATA=1`). See the suggested layout below.
@@ -63,13 +67,13 @@ BlurGPT/
 └── logs/
 ```
 
-Place the YOLO model and (optionally) a CUDA-enabled FFmpeg with NVENC next to the exe. The app will create the other directories as needed.
+Place the YOLO model and (optionally) a CUDA-enabled FFmpeg with NVENC next to the exe (or let the spec bundle them). The app will create the other directories as needed.
 
 ## Checklist before a testable frozen build
 
 - [x] Starter PyInstaller spec (`blurGPT.spec`) present.
 - [x] Confirm `sys.frozen` path resolution works under PyInstaller on Windows.
-- [x] Bundle or document the YOLO model (`models/blurGPT.pt`) — model placed in the required `models/` folder next to the executable.
+- [x] Bundle or document the YOLO model (`models/blurGPT.pt`) — model placed in the required `models/` folder next to the executable (or auto-bundled if present at build).
 - [x] Decide FFmpeg strategy: bundled `ffmpeg.exe` with `h264_nvenc`, or require it on PATH — the tested environment detected FFmpeg/NVENC.
 - [x] Verify the PyTorch runtime dependencies in the tested NVIDIA/CUDA environment. The default profile selected CUDA device 0 and NVENC. CPU-only frozen packaging/runtime remains unvalidated and requires selecting OpenCV / `mp4v` encoding.
 - [x] Smoke-test on 2026-11-05: GUI started without a console window; model loaded from `models/`; CUDA and FFmpeg/NVENC were detected; cancellation/error handling and settings persistence passed; a short input video was processed and the output video was created successfully with blur.
@@ -78,9 +82,11 @@ Place the YOLO model and (optionally) a CUDA-enabled FFmpeg with NVENC next to t
 
 ## Next steps for a conventional Windows installer (#121)
 
-The opt-in per-user data root is implemented. Remaining work for a user-friendly installer:
+The opt-in per-user data root is implemented. Conditional bundling of the model and FFmpeg is now in the spec (when files exist at build time).
 
-1. Update `blurGPT.spec` to bundle the default model (`models/blurGPT.pt`) and a suitable FFmpeg binary (so the onedir is self-contained for the supported Windows/NVIDIA build).
+Remaining work for a user-friendly installer:
+
+1. ~~Update `blurGPT.spec` to bundle the default model and a suitable FFmpeg binary~~ (conditional inclusion done; still need a reproducible way to obtain a suitable FFmpeg binary for CI/release builds).
 2. Add an Inno Setup script that produces `BlurGPT-Setup.exe`, sets `BLURGPT_USER_DATA=1` (or detects non-writable install dir), creates Start Menu shortcuts, and handles upgrade/uninstall without deleting user data.
 3. Include third-party license notices for redistributed components (PyTorch, PySide6, OpenCV, FFmpeg, etc.).
 4. Validate install / first-launch / processing / upgrade / uninstall on a clean Windows machine (no Python, no dev tools).
@@ -98,7 +104,7 @@ The starter PyInstaller spec (`blurGPT.spec`) and these notes are on `main`. The
 pyinstaller blurGPT.spec
 ```
 
-then place `models/blurGPT.pt` (and optionally `ffmpeg/ffmpeg.exe`) next to `dist/BlurGPT/BlurGPT.exe` and launch the GUI.
+then place `models/blurGPT.pt` (and optionally `ffmpeg/ffmpeg.exe`) next to `dist/BlurGPT/BlurGPT.exe` if they were not present at build time, and launch the GUI.
 
 Console suppression for FFmpeg child processes (CREATE_NO_WINDOW / equivalent) is integrated on `main` (#64 processing, #76 preflight). The frozen smoke-test confirmed that no console window appears and that a short video produces a valid blurred output. Issue #59 can be closed based on this acceptance test.
 
