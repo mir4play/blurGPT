@@ -5,8 +5,14 @@ Usage (on a Windows machine with the project deps):
     pyinstaller blurGPT.spec
 
 This produces dist/BlurGPT/ (onedir) by default. Switch to onefile by
-changing the EXE(...) call if desired. Models and ffmpeg are expected
-beside the executable at runtime (see core/paths.py and docs/packaging.md).
+changing the EXE(...) call if desired.
+
+Optional assets: if models/blurGPT.pt or ffmpeg/ffmpeg.exe (or ffmpeg)
+exist next to this spec at build time, they are automatically included
+in the onedir so the frozen build is more self-contained. Absent files
+are skipped (safe for CI / source-only environments).
+
+See core/paths.py and docs/packaging.md for runtime layout.
 """
 
 import sys
@@ -14,14 +20,27 @@ from pathlib import Path
 
 block_cipher = None
 
+spec_dir = Path.cwd()
+datas = []
+
+model_src = spec_dir / "models" / "blurGPT.pt"
+if model_src.is_file():
+    datas.append((str(model_src), "models"))
+
+ffmpeg_candidates = [
+    spec_dir / "ffmpeg" / "ffmpeg.exe",
+    spec_dir / "ffmpeg" / "ffmpeg",
+]
+for candidate in ffmpeg_candidates:
+    if candidate.is_file():
+        datas.append((str(candidate), "ffmpeg"))
+        break
+
 a = Analysis(
     ['gui.py'],
     pathex=[],
     binaries=[],
-    datas=[
-        # Uncomment and adjust if you want to embed the model (large):
-        # ('models/blurGPT.pt', 'models'),
-    ],
+    datas=datas,
     hiddenimports=[
         'PySide6.QtCore',
         'PySide6.QtGui',
