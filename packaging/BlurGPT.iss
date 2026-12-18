@@ -26,7 +26,7 @@
 #define MyAppExeName "BlurGPT.exe"
 
 [Setup]
-AppId={{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}
+AppId={{8F4E2A1C-9B3D-4E7F-A2C5-1D6E8F0A3B7C}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppPublisher={#MyAppPublisher}
