@@ -84,13 +84,24 @@ Place the YOLO model and (optionally) a CUDA-enabled FFmpeg with NVENC next to t
 
 The opt-in per-user data root is implemented. Conditional bundling of the model and FFmpeg is now in the spec (when files exist at build time).
 
+A starter Inno Setup script is available at `packaging/BlurGPT.iss`.
+
 Remaining work for a user-friendly installer:
 
 1. ~~Update `blurGPT.spec` to bundle the default model and a suitable FFmpeg binary~~ (conditional inclusion done; still need a reproducible way to obtain a suitable FFmpeg binary for CI/release builds).
-2. Add an Inno Setup script that produces `BlurGPT-Setup.exe`, sets `BLURGPT_USER_DATA=1` (or detects non-writable install dir), creates Start Menu shortcuts, and handles upgrade/uninstall without deleting user data.
+2. Refine the Inno Setup script (`packaging/BlurGPT.iss`) — currently sets `BLURGPT_USER_DATA=1`, creates Start Menu shortcut, and leaves user data untouched on uninstall. Still needs: license notices, version bumping coordination, optional desktop icon polish, and clean-machine validation.
 3. Include third-party license notices for redistributed components (PyTorch, PySide6, OpenCV, FFmpeg, etc.).
 4. Validate install / first-launch / processing / upgrade / uninstall on a clean Windows machine (no Python, no dev tools).
 5. Attach the installer to a versioned GitHub Release after release gates in #29 are met.
+
+To produce the installer locally (Windows + Inno Setup):
+
+```bat
+pyinstaller blurGPT.spec
+iscc packaging\BlurGPT.iss
+```
+
+Output: `packaging/Output/BlurGPT-Setup.exe` (or the OutputDir configured in the script).
 
 Keep the existing portable workflow available for maintainers. Coordinate any backend-specific packages with #61.
 
