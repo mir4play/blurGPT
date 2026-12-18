@@ -6,8 +6,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
-**Main HEAD:** `cd93d48` (2026-12-16; packaging next-steps docs).
+**Main HEAD:** `0b66d45` (2026-12-17; conditional model/FFmpeg bundling in spec).
 
+- Packaging: starter Inno Setup script (`packaging/BlurGPT.iss`) for a conventional Windows installer. Installs the PyInstaller onedir, sets `BLURGPT_USER_DATA=1`, creates Start Menu shortcut, and leaves per-user data untouched on uninstall. Related to #121.
 - Packaging: `blurGPT.spec` now conditionally includes `models/blurGPT.pt` and a bundled `ffmpeg` binary when those files exist at build time. Builds without them remain unchanged. Related to #121.
 - Packaging: opt-in per-user data root (`user_data_root()` / `data_root()`, `BLURGPT_USER_DATA=1`) so writable runtime directories can be separated from a non-writable Program Files install while preserving the current portable layout by default. Bundled assets stay next to the executable. Related to #121.
 - Tests: additional non-GPU edge cases for the PyTorch capability probe (zero device count, negative device count clamped to 0, dual CUDA+HIP version strings, XPU probe errors, device_count exception after is_available, non-callable device API, whitespace version strings normalized to None). Related to #61.
