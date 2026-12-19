@@ -6,12 +6,13 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
-**Main HEAD:** `7b810819` (2026-12-18; starter Inno Setup script).
+**Main HEAD:** `fa3d6a2e` (2026-12-18; Inno Setup AppId fix).
 
 - Packaging: starter Inno Setup script (`packaging/BlurGPT.iss`) for a conventional Windows installer. Installs the PyInstaller onedir, sets `BLURGPT_USER_DATA=1`, creates Start Menu shortcut, and leaves per-user data untouched on uninstall. Related to #121.
 - Packaging: fixed AppId syntax in `packaging/BlurGPT.iss` (valid GUID) so installer identity is stable for upgrades. Related to #121.
 - Packaging: `blurGPT.spec` now conditionally includes `models/blurGPT.pt` and a bundled `ffmpeg` binary when those files exist at build time. Builds without them remain unchanged. Related to #121.
 - Packaging: opt-in per-user data root (`user_data_root()` / `data_root()`, `BLURGPT_USER_DATA=1`) so writable runtime directories can be separated from a non-writable Program Files install while preserving the current portable layout by default. Bundled assets stay next to the executable. Related to #121.
+- Packaging: third-party license notice checklist (`docs/THIRD_PARTY_LICENSES.md`) for redistributed components before a public installer release. Related to #121.
 - Tests: additional non-GPU edge cases for the PyTorch capability probe (zero device count, negative device count clamped to 0, dual CUDA+HIP version strings, XPU probe errors, device_count exception after is_available, non-callable device API, whitespace version strings normalized to None). Related to #61.
 - GUI settings: clarified Device and Video encoder tooltips (CPU is explicit and independent of the encoder; OpenCV/mp4v is required on pure CPU systems). Related to #61.
 - CPU preflight now reports a missing or unloadable PyTorch runtime before processing, without probing accelerator devices.
