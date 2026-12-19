@@ -88,7 +88,7 @@ A starter Inno Setup script is available at `packaging/BlurGPT.iss`.
 
 Remaining work for a user-friendly installer:
 
-1. ~~Update `blurGPT.spec` to bundle the default model and a suitable FFmpeg binary~~ (conditional inclusion done; still need a reproducible way to obtain a suitable FFmpeg binary for CI/release builds).
+1. ~~Update `blurGPT.spec` to bundle the default model and a suitable FFmpeg binary~~ (conditional inclusion done). Manual reproducible obtainment process documented below.
 2. Refine the Inno Setup script (`packaging/BlurGPT.iss`) — currently sets `BLURGPT_USER_DATA=1`, creates Start Menu shortcut, and leaves user data untouched on uninstall. Still needs: license notices (see `docs/THIRD_PARTY_LICENSES.md`), version bumping coordination, optional desktop icon polish, and clean-machine validation.
 3. Include third-party license notices for redistributed components (PyTorch, PySide6, OpenCV, FFmpeg, etc.). Checklist: [`docs/THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md).
 4. Validate install / first-launch / processing / upgrade / uninstall on a clean Windows machine (no Python, no dev tools).
@@ -124,3 +124,33 @@ The GitHub Actions workflow also runs the settings/preflight, benchmark, and FFm
 No frozen binary is produced by CI yet. When a pre-built portable package is available it will be announced on #14 / #23. Do not bump version or tag until a real release milestone is validated on `main` (see #29).
 
 Related: #14 (GUI backlog), #23 (handoff), #29 (release gates), #59 (frozen console confirmation), #121 (Windows installer).
+
+## Obtaining a suitable FFmpeg binary for release builds
+
+For a self-contained Windows/NVIDIA installer the preferred path is a CUDA/NVENC-capable `ffmpeg.exe` bundled under `ffmpeg/`.
+
+### Recommended source (manual, for now)
+
+1. Download a recent Windows GPL build that includes NVENC from a trusted distributor, for example:
+   - Official FFmpeg Windows builds: https://www.gyan.dev/ffmpeg/builds/ (prefer the `ffmpeg-release-essentials.zip` or a full build that lists `h264_nvenc`).
+   - Or the builds listed at https://ffmpeg.org/download.html#build-windows .
+2. Extract `ffmpeg.exe` (and optionally `ffprobe.exe`).
+3. Place it at `ffmpeg/ffmpeg.exe` in the repository root **before** running `pyinstaller blurGPT.spec`.
+4. The spec will then include it automatically under `dist/BlurGPT/ffmpeg/`.
+
+Verify NVENC support after extraction:
+
+```bat
+ffmpeg.exe -encoders | findstr nvenc
+```
+
+You should see `h264_nvenc` (and ideally `hevc_nvenc`).
+
+### Notes
+
+- Do **not** commit binary FFmpeg files to the git repository (size + licensing).
+- For CI/release automation a future step can pin a known-good download URL + SHA256 and fetch it during the packaging workflow.
+- The app falls back to a system `ffmpeg` on PATH if no bundled copy is present (`resolve_ffmpeg()`).
+- Coordinate any non-NVIDIA FFmpeg variants with #61 (CPU/OpenCV fallback already exists).
+
+This step completes the “reproducible way to obtain a suitable FFmpeg binary” item listed in the Next steps for #121.
