@@ -13,7 +13,7 @@ This file is a checklist / starting point. It is not a substitute for the actual
 | PySide6 / Qt | qt.io / Riverbank | LGPL / commercial options; ensure compliance for dynamic linking or provide source offer if required. |
 | OpenCV | opencv.org | Apache-2.0 (or other) — include notice. |
 | Ultralytics / YOLO | ultralytics.com | AGPL-3.0 or commercial; confirm the license that applies to the detection model and runtime used. |
-| FFmpeg | ffmpeg.org | If a binary is bundled, include its license (often LGPL or GPL depending on build flags) and any patent-related notices. Prefer a build whose license is compatible with the distribution model. |
+| FFmpeg | ffmpeg.org | If a binary is bundled, include its license (often LGPL or GPL depending on build flags) and any patent-related notices. Prefer a build whose license is compatible with the distribution model. See the manual obtainment process in `docs/packaging.md`. |
 | NVIDIA CUDA / NVENC runtimes | developer.nvidia.com | If redistributed with the CUDA PyTorch wheel or a custom FFmpeg, follow NVIDIA redistribution rules. |
 
 ## Recommended layout in the installer
@@ -26,7 +26,8 @@ This file is a checklist / starting point. It is not a substitute for the actual
 ## Status
 
 - Starter checklist created 2026-12-19.
+- Manual reproducible process for obtaining a suitable FFmpeg binary is now documented in `docs/packaging.md` (2026-12-20).
 - Actual license texts and Inno Setup `LicenseFile` are **not** yet wired in.
-- Clean-machine validation and reproducible FFmpeg obtainment remain open for #121.
+- Clean-machine validation remains open for #121.
 
 Related: #121 #29 #23.
