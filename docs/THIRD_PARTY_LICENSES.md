@@ -27,7 +27,8 @@ This file is a checklist / starting point. It is not a substitute for the actual
 
 - Starter checklist created 2026-12-19.
 - Manual reproducible process for obtaining a suitable FFmpeg binary is now documented in `docs/packaging.md` (2026-12-20).
-- Actual license texts and Inno Setup `LicenseFile` are **not** yet wired in.
+- A short installer-visible summary is now wired as `LicenseFile=LICENSE.txt` in `packaging/BlurGPT.iss` (2026-12-21). The file is also copied next to the executable.
+- Actual full license texts are **not** yet bundled under `{app}\licenses\`.
 - Clean-machine validation remains open for #121.
 
 Related: #121 #29 #23.

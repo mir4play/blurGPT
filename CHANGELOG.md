@@ -6,7 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
-**Main HEAD:** `8702450` (2026-12-20; documented reproducible FFmpeg obtainment for installer).
+**Main HEAD:** `60033d5` (2026-12-21; installer LicenseFile summary wired).
 
 - Packaging: starter Inno Setup script (`packaging/BlurGPT.iss`) for a conventional Windows installer. Installs the PyInstaller onedir, sets `BLURGPT_USER_DATA=1`, creates Start Menu shortcut, and leaves per-user data untouched on uninstall. Related to #121.
 - Packaging: fixed AppId syntax in `packaging/BlurGPT.iss` (valid GUID) so installer identity is stable for upgrades. Related to #121.
@@ -14,6 +14,7 @@ All notable changes to this project will be documented in this file.
 - Packaging: opt-in per-user data root (`user_data_root()` / `data_root()`, `BLURGPT_USER_DATA=1`) so writable runtime directories can be separated from a non-writable Program Files install while preserving the current portable layout by default. Bundled assets stay next to the executable. Related to #121.
 - Packaging: third-party license notice checklist (`docs/THIRD_PARTY_LICENSES.md`) for redistributed components before a public installer release. Related to #121.
 - Packaging: documented a reproducible manual process for obtaining a CUDA/NVENC-capable FFmpeg binary for release builds (place `ffmpeg/ffmpeg.exe` before running the PyInstaller spec). Related to #121.
+- Packaging: short installer license summary (`packaging/LICENSE.txt`) wired as `LicenseFile` in `BlurGPT.iss` and copied next to the executable. Full third-party texts still pending. Related to #121.
 - Tests: additional non-GPU edge cases for the PyTorch capability probe (zero device count, negative device count clamped to 0, dual CUDA+HIP version strings, XPU probe errors, device_count exception after is_available, non-callable device API, whitespace version strings normalized to None). Related to #61.
 - GUI settings: clarified Device and Video encoder tooltips (CPU is explicit and independent of the encoder; OpenCV/mp4v is required on pure CPU systems). Related to #61.
 - CPU preflight now reports a missing or unloadable PyTorch runtime before processing, without probing accelerator devices.

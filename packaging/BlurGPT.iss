@@ -14,10 +14,11 @@
 ;   - Places the application under {autopf}\BlurGPT (Program Files)
 ;   - Sets BLURGPT_USER_DATA=1 so writable dirs go to %APPDATA%\BlurGPT
 ;   - Creates a Start Menu shortcut
+;   - Displays a short license summary (LicenseFile)
 ;   - Does NOT delete user data on uninstall
 ;
-; License notices for redistributed components still need to be added
-; before a public release. See docs/packaging.md.
+; Full third-party license texts still need to be collected and bundled
+; before a public release. See docs/THIRD_PARTY_LICENSES.md and packaging/LICENSE.txt.
 
 #define MyAppName "BlurGPT"
 #define MyAppVersion "0.6.0"
@@ -44,6 +45,7 @@ WizardStyle=modern
 PrivilegesRequired=admin
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
+LicenseFile=LICENSE.txt
 
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl"
@@ -54,6 +56,8 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 [Files]
 ; Bundle the entire PyInstaller onedir output
 Source: "..\dist\BlurGPT\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+; Include the short license summary next to the executable for reference
+Source: "LICENSE.txt"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
 Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Parameters: ""
