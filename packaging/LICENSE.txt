@@ -1,0 +1,13 @@
+BlurGPT Installer License Notice
+
+This installer redistributes BlurGPT together with third-party components (Python runtime, PyTorch, PySide6/Qt, OpenCV, Ultralytics/YOLO runtime, and optionally FFmpeg).
+
+Before a public release the full license texts for those components must be reviewed and included under {app}\licenses\ or equivalent.
+
+See the project checklist:
+  docs/THIRD_PARTY_LICENSES.md
+  https://github.com/mir4play/blurGPT/blob/main/docs/THIRD_PARTY_LICENSES.md
+
+BlurGPT itself is distributed under the terms of its repository license.
+
+By continuing you acknowledge that redistributed components remain under their respective licenses and that a public release still requires the complete notices to be bundled.
