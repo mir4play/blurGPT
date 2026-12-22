@@ -19,8 +19,8 @@ This file is a checklist / starting point. It is not a substitute for the actual
 ## Recommended layout in the installer
 
 1. Collect the exact license texts (or short notices + URLs) for every redistributed binary and major library.
-2. Place them under a `licenses/` directory next to `BlurGPT.exe` (or in the Inno Setup `[Files]` section).
-3. Optionally set `LicenseFile=packaging\LICENSE.txt` (or an RTF) in `BlurGPT.iss` so the user sees a summary during installation.
+2. Place them under `packaging/licenses/` (see `packaging/licenses/README.md` for expected filenames). The Inno Setup script copies this directory to `{app}\licenses\` when present at build time.
+3. The short summary is already set via `LicenseFile=LICENSE.txt` in `BlurGPT.iss` so the user sees a notice during installation.
 4. Document in the release notes which components are included and where their licenses can be found.
 
 ## Status
@@ -28,7 +28,7 @@ This file is a checklist / starting point. It is not a substitute for the actual
 - Starter checklist created 2026-12-19.
 - Manual reproducible process for obtaining a suitable FFmpeg binary is now documented in `docs/packaging.md` (2026-12-20).
 - A short installer-visible summary is now wired as `LicenseFile=LICENSE.txt` in `packaging/BlurGPT.iss` (2026-12-21). The file is also copied next to the executable.
-- Actual full license texts are **not** yet bundled under `{app}\licenses\`.
+- `packaging/licenses/` directory prepared with a README placeholder (2026-12-22). Full license texts are **not** yet placed there; the ISS copies the folder when populated.
 - Clean-machine validation remains open for #121.
 
 Related: #121 #29 #23.
