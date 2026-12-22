@@ -6,6 +6,7 @@
 ;   - Output expected at: ..\dist\BlurGPT\
 ;   - Optional: models\blurGPT.pt and ffmpeg\ffmpeg.exe already bundled by the spec
 ;     (or place them under dist/BlurGPT before compiling the installer)
+;   - Optional: packaging\licenses\ containing full third-party license texts
 ;
 ; Build (on Windows with Inno Setup installed):
 ;   iscc packaging\BlurGPT.iss
@@ -15,6 +16,7 @@
 ;   - Sets BLURGPT_USER_DATA=1 so writable dirs go to %APPDATA%\BlurGPT
 ;   - Creates a Start Menu shortcut
 ;   - Displays a short license summary (LicenseFile)
+;   - Copies packaging\licenses\ to {app}\licenses\ when the directory exists
 ;   - Does NOT delete user data on uninstall
 ;
 ; Full third-party license texts still need to be collected and bundled
@@ -58,6 +60,8 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 Source: "..\dist\BlurGPT\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 ; Include the short license summary next to the executable for reference
 Source: "LICENSE.txt"; DestDir: "{app}"; Flags: ignoreversion
+; Include full third-party license texts when the licenses/ directory is populated
+Source: "licenses\*"; DestDir: "{app}\licenses"; Flags: ignoreversion recursesubdirs createallsubdirs skipifsourcedoesntexist
 
 [Icons]
 Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Parameters: ""
