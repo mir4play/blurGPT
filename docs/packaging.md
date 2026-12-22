@@ -89,8 +89,8 @@ A starter Inno Setup script is available at `packaging/BlurGPT.iss`.
 Remaining work for a user-friendly installer:
 
 1. ~~Update `blurGPT.spec` to bundle the default model and a suitable FFmpeg binary~~ (conditional inclusion done). Manual reproducible obtainment process documented below.
-2. Refine the Inno Setup script (`packaging/BlurGPT.iss`) — currently sets `BLURGPT_USER_DATA=1`, creates Start Menu shortcut, displays a short license summary (`LicenseFile=LICENSE.txt`), and leaves user data untouched on uninstall. Still needs: full third-party license texts under `licenses/` (see `docs/THIRD_PARTY_LICENSES.md`), version bumping coordination, optional desktop icon polish, and clean-machine validation.
-3. Include third-party license notices for redistributed components (PyTorch, PySide6, OpenCV, FFmpeg, etc.). Checklist: [`docs/THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md). Short summary is now shown during install; full texts pending.
+2. Refine the Inno Setup script (`packaging/BlurGPT.iss`) — currently sets `BLURGPT_USER_DATA=1`, creates Start Menu shortcut, displays a short license summary (`LicenseFile=LICENSE.txt`), copies `packaging/licenses/` into `{app}\licenses\` when populated, and leaves user data untouched on uninstall. Still needs: full third-party license texts under `licenses/` (see `docs/THIRD_PARTY_LICENSES.md` and `packaging/licenses/README.md`), version bumping coordination, optional desktop icon polish, and clean-machine validation.
+3. Include third-party license notices for redistributed components (PyTorch, PySide6, OpenCV, FFmpeg, etc.). Checklist: [`docs/THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md). Short summary is now shown during install; full texts pending (place under `packaging/licenses/`).
 4. Validate install / first-launch / processing / upgrade / uninstall on a clean Windows machine (no Python, no dev tools).
 5. Attach the installer to a versioned GitHub Release after release gates in #29 are met.
 
