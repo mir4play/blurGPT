@@ -6,7 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
-**Main HEAD:** `2151328` (2026-12-23; Unreleased SHA refresh after licenses directory merge).
+**Main HEAD:** `372a8c5` (2026-12-24; Unreleased SHA refresh after previous refresh commit).
 
 - Packaging: starter Inno Setup script (`packaging/BlurGPT.iss`) for a conventional Windows installer. Installs the PyInstaller onedir, sets `BLURGPT_USER_DATA=1`, creates Start Menu shortcut, and leaves per-user data untouched on uninstall. Related to #121.
 - Packaging: fixed AppId syntax in `packaging/BlurGPT.iss` (valid GUID) so installer identity is stable for upgrades. Related to #121.
