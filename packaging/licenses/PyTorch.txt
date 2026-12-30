@@ -1,0 +1,13 @@
+PyTorch License Notice
+
+PyTorch is typically licensed under a BSD-style license.
+
+CUDA builds redistribute NVIDIA components. Follow the PyTorch and NVIDIA
+redistribution terms for any bundled CUDA runtime libraries.
+
+Official information:
+https://github.com/pytorch/pytorch
+https://pytorch.org/
+
+This notice is included for redistribution compliance.
+Review against the exact PyTorch / CUDA version used in the frozen build.
