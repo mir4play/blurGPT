@@ -1,0 +1,15 @@
+PySide6 / Qt License Notice
+
+PySide6 provides Python bindings to the Qt framework.
+
+Qt is available under the GNU Lesser General Public License (LGPL) version 3
+or under a commercial license from The Qt Company.
+
+BlurGPT uses PySide6 under the LGPL terms applicable to dynamic linking.
+
+Users may obtain the corresponding source for the LGPL components from:
+- https://www.qt.io/
+- https://doc.qt.io/qtforpython/
+
+This notice is included for redistribution compliance.
+Review the exact PySide6 / Qt version used in the frozen build against the official terms.
