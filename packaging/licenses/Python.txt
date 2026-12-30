@@ -1,0 +1,11 @@
+Python Software Foundation License
+
+BlurGPT redistributes the Python runtime via PyInstaller.
+
+The Python software is copyrighted by the Python Software Foundation.
+
+See the official license:
+https://docs.python.org/3/license.html
+
+This notice is included for redistribution compliance.
+Full text must be reviewed against the exact Python version bundled in the frozen build.
