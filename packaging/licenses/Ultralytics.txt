@@ -1,0 +1,12 @@
+Ultralytics / YOLO Runtime License Notice
+
+The Ultralytics package and associated YOLO models may be licensed under the
+GNU Affero General Public License (AGPL-3.0) or under a commercial license.
+
+Confirm the license that applies to the specific detection model and runtime
+used in this BlurGPT build.
+
+Official information:
+https://github.com/ultralytics/ultralytics
+
+This notice is included for redistribution compliance.

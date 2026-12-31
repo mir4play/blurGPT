@@ -1,0 +1,15 @@
+FFmpeg License Notice
+
+If a FFmpeg binary is bundled with BlurGPT, it is typically licensed under the
+GNU Lesser General Public License (LGPL) or the GNU General Public License (GPL)
+depending on the build configuration (e.g. presence of certain codecs or libraries).
+
+Prefer a build whose license is compatible with the distribution model.
+
+Official information:
+https://ffmpeg.org/legal.html
+
+The manual process for obtaining a suitable binary is documented in
+docs/packaging.md. Do not commit FFmpeg binaries to the repository.
+
+This notice is included for redistribution compliance when FFmpeg is bundled.
